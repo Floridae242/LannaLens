@@ -1,0 +1,1362 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LannaLens · Pitch Deck</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@400;500;600;700;800;900&amp;family=Sarabun:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+
+<style>
+  /* ── Brand tokens — Heritage ─────────────────────────────────── */
+  :root {
+    --bg:      #F5F1E8;
+    --surf:    #FBF8F0;
+    --ink:     #2A1F14;
+    --muted:   #776B57;
+    --line:    #E5DCC8;
+    --brand:   #B85C38;   /* terracotta */
+    --brand2:  #4A7C59;   /* jade */
+    --gold:    #E5A823;
+    --bad:     #C0432B;
+    --display: "Noto Serif Display", Georgia, serif;
+    --ui:      "Sarabun", system-ui, sans-serif;
+    --mono:    "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html, body { margin: 0; padding: 0; background: #1a1208; }
+  body { font-family: var(--ui); color: var(--ink); }
+
+  deck-stage > section {
+    width: 1920px; height: 1080px;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  /* ── Slide chrome ─────────────────────────────────────────────── */
+  .frame {
+    position: absolute; inset: 0;
+    padding: 80px 120px;
+    box-sizing: border-box;
+    display: flex; flex-direction: column;
+  }
+  .pageno {
+    position: absolute; right: 60px; bottom: 40px;
+    font-family: var(--mono); font-size: 16px;
+    color: var(--muted); letter-spacing: .12em;
+  }
+  .crumb {
+    font-family: var(--mono); font-size: 18px; color: var(--muted);
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .crumb b { color: var(--brand); font-weight: 600; }
+  .h1 {
+    font-family: var(--display); font-size: 96px; font-weight: 700;
+    line-height: 1.0; letter-spacing: -.025em; margin: 0;
+    color: var(--ink); text-wrap: balance;
+  }
+  .h2 {
+    font-family: var(--display); font-size: 64px; font-weight: 700;
+    line-height: 1.05; letter-spacing: -.022em; margin: 0;
+    text-wrap: balance;
+  }
+  .h3 {
+    font-family: var(--display); font-size: 32px; font-weight: 700;
+    line-height: 1.15; letter-spacing: -.01em; margin: 0;
+  }
+  .lede {
+    font-family: var(--display); font-size: 38px; font-weight: 400;
+    line-height: 1.25; color: var(--ink); max-width: 1100px; text-wrap: pretty;
+  }
+  .body {
+    font-size: 22px; line-height: 1.5; color: var(--ink);
+    max-width: 720px; text-wrap: pretty;
+  }
+  .small { font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .label {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); font-weight: 500;
+  }
+  .rule { height: 1px; background: var(--line); width: 100%; }
+
+  /* ── L mark logo ──────────────────────────────────────────────── */
+  .logo {
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .logo .mark {
+    width: 56px; height: 56px; border-radius: 14px; background: var(--brand);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-size: 28px; font-weight: 700;
+    position: relative; overflow: hidden;
+  }
+  .logo .mark::after {
+    content: ""; position: absolute; right: 6px; bottom: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--brand);
+  }
+  .logo .word {
+    font-family: var(--display); font-size: 34px; font-weight: 700;
+    letter-spacing: -.01em;
+  }
+
+  /* shared visuals ───────────────────────────────────────────── */
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 999px; background: var(--surf);
+    border: 1px solid var(--line); font-size: 16px; font-weight: 500;
+  }
+  .pill.brand { background: var(--brand); color: #fff; border-color: transparent; }
+  .pill.gold  { background: var(--gold);  color: #2a1f14; border-color: transparent; }
+  .pill.jade  { background: var(--brand2); color: #fff; border-color: transparent; }
+
+  .stat-num {
+    font-family: var(--display); font-weight: 700; line-height: 1;
+    letter-spacing: -.025em; color: var(--brand);
+  }
+
+  /* ── Slide 1 · Cover ──────────────────────────────────────────── */
+  .cover {
+    background: var(--bg);
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 80px; align-items: stretch;
+  }
+  .cover .left { padding: 80px 80px 70px 100px; display: flex; flex-direction: column; gap: 40px; }
+  .cover .h0 {
+    font-family: var(--display); font-size: 148px; font-weight: 800;
+    line-height: .96; letter-spacing: -.035em; margin: 0; color: var(--ink);
+  }
+  .cover .h0 .accent { color: var(--brand); font-style: italic; font-weight: 700; }
+  .cover .sub {
+    font-family: var(--display); font-size: 30px; line-height: 1.3;
+    color: var(--muted); max-width: 720px; font-weight: 400;
+  }
+  .cover .meta {
+    margin-top: auto; display: flex; gap: 20px; align-items: center;
+    font-family: var(--mono); font-size: 18px; color: var(--muted);
+    letter-spacing: .12em;
+  }
+  .cover .right {
+    background: var(--brand); color: #fff;
+    padding: 80px 64px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .cover .right .deco {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(229,168,35,.4) 0, transparent 45%),
+      radial-gradient(circle at 20% 90%, rgba(74,124,89,.35) 0, transparent 50%);
+  }
+  .cover .right .stack {
+    position: relative; z-index: 1;
+    font-family: var(--display); font-size: 52px; font-weight: 600;
+    line-height: 1.15; letter-spacing: -.015em; text-wrap: balance;
+  }
+  .cover .right .stack span { display: block; }
+  .cover .right .stack .accent { color: var(--gold); font-style: italic; }
+  .cover .right .qr {
+    position: absolute; top: 64px; right: 64px; z-index: 1;
+    background: #fff; border-radius: 12px; padding: 14px;
+    width: 130px; height: 130px;
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+  }
+  .cover .right .qr i {
+    background: #2A1F14; border-radius: 1px;
+  }
+  .cover .right .qr i.b { background: transparent; }
+  .cover .right .qrlabel {
+    position: absolute; top: 220px; right: 64px; z-index: 1;
+    font-family: var(--mono); font-size: 18px; letter-spacing: .14em;
+    color: rgba(255,255,255,.85); text-transform: uppercase; line-height: 1.4;
+  }
+
+  /* ── Slide 2 · The traveller's CM (problem) ──────────────────── */
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    margin-top: 56px;
+  }
+  .pcard {
+    background: var(--surf); border-radius: 20px; padding: 40px 36px;
+    border: 1px solid var(--line); position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .pcard .num {
+    font-family: var(--display); font-size: 22px; font-weight: 600;
+    color: var(--brand);
+  }
+  .pcard .ttl {
+    font-family: var(--display); font-size: 36px; font-weight: 700;
+    line-height: 1.1; letter-spacing: -.01em;
+  }
+  .pcard .body { font-size: 19px; line-height: 1.5; color: var(--ink); }
+  .pcard .quote {
+    margin-top: auto; padding: 16px 0 0; border-top: 1px solid var(--line);
+    font-family: var(--display); font-size: 18px; font-style: italic;
+    color: var(--muted); line-height: 1.4;
+  }
+
+  /* ── Slide 3 · The insight ───────────────────────────────────── */
+  .insight {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center;
+    flex: 1;
+  }
+  .stack-comparison {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .stack-row {
+    display: grid; grid-template-columns: 220px 1fr; gap: 28px;
+    align-items: center; padding: 20px 0;
+    border-top: 1px solid var(--line);
+  }
+  .stack-row.head { border: 0; padding-bottom: 8px; }
+  .stack-row .name {
+    font-family: var(--display); font-size: 22px; font-weight: 700;
+  }
+  .stack-row .bar {
+    height: 36px; border-radius: 8px; background: var(--line);
+    position: relative; overflow: hidden;
+  }
+  .stack-row .bar > span {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--brand); display: flex; align-items: center;
+    padding: 0 14px; color: #fff; font-family: var(--mono); font-size: 14px;
+    font-weight: 600;
+  }
+  .stack-row.line .bar > span { background: var(--brand); }
+  .stack-row.tt   .bar > span { background: var(--brand2); }
+  .stack-row.fb   .bar > span { background: #c08842; }
+  .stack-row.ig   .bar > span { background: #a86b95; }
+  .stack-row.kk   .bar > span { background: #826b51; }
+
+  /* ── Slide 4 · One-liner ─────────────────────────────────────── */
+  .oneliner {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; flex: 1;
+  }
+  .oneliner .big {
+    font-family: var(--display); font-size: 116px; font-weight: 700;
+    line-height: 1.18; letter-spacing: -.03em; max-width: 1500px;
+  }
+  .oneliner .big .a { color: var(--brand); font-style: italic; }
+  .oneliner .big .b { color: var(--brand2); font-style: italic; }
+  .oneliner .big .c { color: var(--gold); font-style: italic; }
+  .oneliner .sub {
+    margin-top: 56px; font-size: 26px; color: var(--muted);
+    max-width: 900px; line-height: 1.4; text-wrap: pretty;
+  }
+
+  /* ── Slide 5 · Four modes ────────────────────────────────────── */
+  .modes-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    margin-top: 56px;
+  }
+  .mcard {
+    background: var(--surf); border-radius: 20px; padding: 36px 32px;
+    border: 1px solid var(--line); display: flex; flex-direction: column; gap: 18px;
+    min-height: 480px;
+  }
+  .mcard .icon {
+    width: 72px; height: 72px; border-radius: 16px; background: var(--brand);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .mcard.plan    .icon { background: var(--brand); }
+  .mcard.verify  .icon { background: var(--brand2); }
+  .mcard.breathe .icon { background: var(--gold); color: #2A1F14; }
+  .mcard.discover .icon { background: #826b51; }
+  .mcard .ttl { font-family: var(--display); font-size: 32px; font-weight: 700; }
+  .mcard .body { font-size: 17px; line-height: 1.5; color: var(--ink); }
+  .mcard .ex {
+    margin-top: auto; font-family: var(--mono); font-size: 13px;
+    color: var(--muted); line-height: 1.5;
+    padding: 14px 16px; background: var(--bg); border-radius: 10px;
+    border-left: 3px solid var(--brand);
+  }
+
+  /* ── Demo slides (6-9) — phone preview ───────────────────────── */
+  .demo {
+    display: grid; grid-template-columns: 1fr 540px; gap: 80px;
+    align-items: center; flex: 1;
+  }
+  .phone {
+    width: 400px; height: 800px;
+    background: #1a1208; border-radius: 50px;
+    padding: 12px; box-shadow: 0 40px 80px rgba(0,0,0,.3);
+    position: relative;
+  }
+  .phone .screen {
+    width: 100%; height: 100%; background: #f0e9d8;
+    border-radius: 44px; overflow: hidden; position: relative;
+  }
+  .phone .notch {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 130px; height: 32px; background: #1a1208; border-radius: 16px; z-index: 5;
+  }
+  .phone .topbar {
+    height: 90px; background: var(--brand); color: #fff;
+    display: flex; align-items: flex-end; padding: 0 24px 14px; gap: 12px;
+  }
+  .phone .topbar .av {
+    width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display); font-weight: 700; font-size: 20px;
+  }
+  .phone .topbar .who {
+    font-family: var(--ui); font-weight: 600; font-size: 16px;
+  }
+  .phone .topbar .who .s { font-size: 12px; font-weight: 400; opacity: .8; display: block; }
+  .phone .messages {
+    padding: 20px 16px; height: calc(100% - 90px - 80px);
+    overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+  }
+  .bubble {
+    max-width: 78%; padding: 12px 16px; border-radius: 18px;
+    font-size: 16px; line-height: 1.4;
+    background: #fff; color: var(--ink);
+    border-bottom-left-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  }
+  .bubble.user {
+    align-self: flex-end; background: var(--brand); color: #fff;
+    border-bottom-left-radius: 18px; border-bottom-right-radius: 6px;
+  }
+  .bubble.flex {
+    padding: 0; max-width: 86%; overflow: hidden; background: #fff;
+    border: 1px solid var(--line);
+  }
+  .bubble.flex .hero {
+    height: 80px; background: linear-gradient(135deg, var(--brand2), #6a8d72);
+    color: #fff; display: flex; align-items: center; padding: 0 18px;
+    font-family: var(--display); font-weight: 600; font-size: 16px;
+  }
+  .bubble.flex .body2 { padding: 14px 18px; }
+  .bubble.flex .row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; padding: 4px 0;
+  }
+  .bubble.flex .row b { font-family: var(--mono); }
+  .bubble.flex .cta {
+    margin: 12px 18px 14px; padding: 10px; background: var(--brand);
+    color: #fff; border-radius: 10px; text-align: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .phone .menu {
+    height: 80px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(6, 1fr); background: #fff;
+  }
+  .phone .menu .key {
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 4px; font-size: 10px; color: var(--muted);
+    border-right: 1px solid var(--line); line-height: 1;
+  }
+  .phone .menu .key:last-child { border-right: 0; }
+  .phone .menu .key.active { background: var(--brand); color: #fff; }
+  .phone .menu .key svg { width: 22px; height: 22px; }
+
+  .demo-text { display: flex; flex-direction: column; gap: 28px; }
+  .demo-text .modepill {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+    padding: 10px 18px; border-radius: 999px; background: var(--brand);
+    color: #fff; font-size: 16px; font-weight: 600;
+    font-family: var(--mono); letter-spacing: .04em;
+  }
+  .demo-text .modepill.b2 { background: var(--brand2); }
+  .demo-text .modepill.gold { background: var(--gold); color: #2a1f14; }
+  .demo-text .modepill.brown { background: #826b51; }
+  .demo-bullets {
+    display: flex; flex-direction: column; gap: 16px; margin-top: 12px;
+  }
+  .demo-bullets li {
+    list-style: none; display: flex; gap: 14px; font-size: 19px;
+    line-height: 1.5; align-items: flex-start;
+  }
+  .demo-bullets li::before {
+    content: ""; width: 8px; height: 8px; background: var(--brand);
+    border-radius: 50%; margin-top: 10px; flex-shrink: 0;
+  }
+
+  /* ── Slide 10 · Why LINE ─────────────────────────────────────── */
+  .why-line {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    margin-top: 64px;
+  }
+  .stat-card {
+    background: var(--surf); border-radius: 20px; padding: 40px 36px;
+    border: 1px solid var(--line);
+  }
+  .stat-card .num { font-size: 96px; }
+  .stat-card .lbl {
+    font-family: var(--display); font-size: 24px; font-weight: 600;
+    margin-top: 12px; line-height: 1.2;
+  }
+  .stat-card .sub { color: var(--muted); margin-top: 8px; font-size: 16px; line-height: 1.4; }
+
+  /* ── Slide 11 · How it works ─────────────────────────────────── */
+  .system {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+    margin-top: 56px; align-items: stretch;
+  }
+  .layer {
+    background: var(--surf); border-radius: 20px; padding: 36px 32px;
+    border: 1px solid var(--line); position: relative;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .layer .num {
+    font-family: var(--display); font-size: 36px; font-weight: 700; color: var(--brand);
+  }
+  .layer .ttl {
+    font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.2;
+  }
+  .layer .body { font-size: 16px; line-height: 1.5; color: var(--ink); }
+  .layer .stack {
+    margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 13px; color: var(--muted);
+    line-height: 1.6; letter-spacing: .02em;
+  }
+
+  /* ── Slide 12 · Dispersal map ────────────────────────────────── */
+  .impact {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    flex: 1;
+  }
+  .impact-stats {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .impact-stat {
+    display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: baseline;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .impact-stat:first-child { border-top: 0; }
+  .impact-stat .num { font-size: 80px; }
+  .impact-stat .num.j { color: var(--brand2); }
+  .impact-stat .num.g { color: var(--gold); }
+  .impact-stat .lbl {
+    font-family: var(--display); font-size: 22px; font-weight: 600;
+    line-height: 1.25;
+  }
+  .impact-stat .sub { font-size: 15px; color: var(--muted); margin-top: 6px; }
+  .map-wrap {
+    background: var(--surf); border: 1px solid var(--line); border-radius: 20px;
+    padding: 28px; height: 720px; box-sizing: border-box;
+  }
+
+  /* ── Slide 13 · Business model ───────────────────────────────── */
+  .biz {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin-top: 56px;
+  }
+  .biz-col {
+    background: var(--surf); border-radius: 20px; padding: 48px 44px;
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .biz-col.a { border-top: 6px solid var(--brand); }
+  .biz-col.b { border-top: 6px solid var(--brand2); }
+  .biz-col .who {
+    font-family: var(--mono); font-size: 14px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .biz-col .ttl {
+    font-family: var(--display); font-size: 44px; font-weight: 700;
+    line-height: 1.05; letter-spacing: -.015em;
+  }
+  .biz-col .body { font-size: 18px; line-height: 1.5; }
+  .biz-col .price {
+    font-family: var(--display); font-size: 64px; font-weight: 700;
+    color: var(--brand); line-height: 1; letter-spacing: -.025em;
+  }
+  .biz-col .b .price { color: var(--brand2); }
+  .biz-col .price small { font-size: 22px; color: var(--muted); font-weight: 400; }
+  .biz-col ul { margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; gap: 10px; }
+  .biz-col li {
+    display: flex; gap: 12px; font-size: 17px; line-height: 1.4;
+    padding-left: 0;
+  }
+  .biz-col li::before {
+    content: "→"; color: var(--brand); font-weight: 700; flex-shrink: 0;
+  }
+  .biz-col.b li::before { color: var(--brand2); }
+
+  /* ── Slide 14 · Roadmap ──────────────────────────────────────── */
+  .roadmap {
+    margin-top: 64px; position: relative;
+  }
+  .roadmap .track {
+    height: 4px; background: var(--line); position: relative;
+    margin: 0 60px;
+  }
+  .roadmap .track .progress {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 35%; background: var(--brand);
+  }
+  .roadmap .points {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+    margin-top: -10px; position: relative;
+  }
+  .rp { position: relative; padding: 32px 16px 0; text-align: center; }
+  .rp::before {
+    content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 24px; height: 24px; border-radius: 50%; background: var(--bg);
+    border: 4px solid var(--line);
+  }
+  .rp.done::before { border-color: var(--brand); background: var(--brand); }
+  .rp.now::before  { border-color: var(--brand); background: #fff;
+                     box-shadow: 0 0 0 6px rgba(184,92,56,.2); }
+  .rp .when {
+    font-family: var(--mono); font-size: 14px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  }
+  .rp.now .when { color: var(--brand); }
+  .rp .what {
+    font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.2;
+  }
+  .rp .det { font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 10px; }
+
+  /* ── Slide 15 · Ask ──────────────────────────────────────────── */
+  .ask {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; flex: 1; align-items: center;
+  }
+  .ask-amount {
+    font-family: var(--display); font-size: 200px; font-weight: 800;
+    line-height: .9; color: var(--brand); letter-spacing: -.03em;
+  }
+  .ask-amount small { font-size: 48px; color: var(--ink); font-weight: 600; display: block; margin-top: 16px; }
+  .use-of-funds { display: flex; flex-direction: column; gap: 16px; }
+  .uf {
+    display: grid; grid-template-columns: 80px 1fr 100px;
+    gap: 20px; align-items: center;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  .uf:first-child { border-top: 0; }
+  .uf .pct {
+    font-family: var(--display); font-size: 36px; font-weight: 700; color: var(--brand);
+  }
+  .uf .what {
+    font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.2;
+  }
+  .uf .what small { font-size: 15px; color: var(--muted); font-weight: 400; display: block; margin-top: 4px; }
+  .uf .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .uf .bar > span { display: block; height: 100%; background: var(--brand); }
+
+  /* ── closing ─────────────────────────────────────────────────── */
+  .close {
+    background: var(--ink); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 32px; text-align: center;
+  }
+  .close h1 {
+    font-family: var(--display); font-size: 132px; font-weight: 700;
+    margin: 0; line-height: 1; letter-spacing: -.025em;
+  }
+  .close h1 .accent { color: var(--gold); font-style: italic; }
+  .close .contact {
+    margin-top: 24px; font-family: var(--mono); font-size: 18px;
+    letter-spacing: .12em; color: rgba(245,241,232,.6);
+  }
+  .close .logo .word { color: var(--bg); }
+</style>
+</head>
+<body style="">
+
+<deck-stage style="--deck-rail-w: 188px;">
+
+  <!-- ═══════ SLIDE 1 · Cover ═══════════════════════════════════ -->
+  <section class="cover">
+    <div class="left">
+      <div class="logo">
+        <span class="mark">L</span>
+        <span class="word">LannaLens</span>
+      </div>
+      <h1 class="h0" style="margin-top: auto;">
+        Local knowledge,<br>
+        <span class="accent">without the local.</span>
+      </h1>
+      <div class="sub">
+        A LINE-native cultural concierge for Chiang Mai.<br>
+        Cuts overcrowding, scams &amp; smoke-season dropoffs in one chat.
+      </div>
+      <div class="meta">
+        <span>SEED · MAY 2026</span>
+        <span>·</span>
+        <span>your.lanna.local</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="deco"></div>
+      <!-- decorative QR-ish grid (not a real code) -->
+      <div class="qr">
+        <i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i>
+        <i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i>
+        <i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i>
+        <i class="b"></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i>
+        <i></i><i></i><i class="b"></i><i></i><i class="b"></i><i></i><i></i>
+        <i></i><i class="b"></i><i></i><i></i><i></i><i class="b"></i><i></i>
+        <i></i><i></i><i></i><i class="b"></i><i></i><i></i><i></i>
+      </div>
+      <div class="qrlabel">scan to chat<br>on LINE</div>
+      <div class="stack">
+        <span>The grandmother bowl.</span>
+        <span class="accent">The clean lung.</span>
+        <span>The fair price.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 2 · Problem ═════════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>01</b> &nbsp;·&nbsp; The problem</div>
+      <h2 class="h1">A 12-million-tourist city,<br>experienced as a 4-block radius.</h2>
+      <div class="lede" style="margin-top: 40px;">
+        Chiang Mai's tourism is concentrated, exploited, and seasonally crippled —
+        and the language gap makes every fix invisible to the visitor.
+      </div>
+
+      <div class="problem-grid">
+        <div class="pcard">
+          <div class="num">01</div>
+          <div class="ttl" style="color: rgb(180, 118, 118);">Concentrated</div>
+          <div class="body">
+            <b>62%</b> of all tourist activity packs into Old City + Tha Phae.
+            Nimman + Doi Suthep get the rest. The other 7 districts share <b>9%</b>.
+          </div>
+          <div class="quote">"It felt like a queue, not a city." — TripAdvisor, 2025</div>
+        </div>
+        <div class="pcard">
+          <div class="num">02</div>
+          <div class="ttl" style="color: rgb(180, 118, 118);">Exploited</div>
+          <div class="body">
+            Dual-pricing, fake tuk-tuk meters, cooking classes that vanish.
+            <b>1 in 4</b> first-time visitors report a scam. The Thai-only review
+            ecosystem is invisible to them.
+          </div>
+          <div class="quote">"My ฿120 pad thai cost a local ฿40."</div>
+        </div>
+        <div class="pcard">
+          <div class="num">03</div>
+          <div class="ttl" style="color: rgb(180, 118, 118);">Choked</div>
+          <div class="body">
+            Burning season Feb–Apr · PM2.5 over <b>150 μg/m³</b> for weeks. Visitor
+            revenue drops <b>34%</b>. SMEs lose ฿94 M every week the smoke holds.
+          </div>
+          <div class="quote">"We came for mountains. We coughed for a week."</div>
+        </div>
+      </div>
+      <div class="pageno">02 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 3 · Insight ═════════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>02</b> &nbsp;·&nbsp; The insight</div>
+      <h2 class="h1">Don't build an app.<br>Meet the visitor where they already are.</h2>
+
+      <div class="insight">
+        <div>
+          <div class="lede" style="margin-bottom: 24px;">
+            Every traveler to Chiang Mai already opens LINE on day one — for hotel,
+            transfer, tour, food delivery. <b>It's the WhatsApp of Southeast Asia.</b>
+          </div>
+          <div class="body" style="font-size: 20px; max-width: 100%;">
+            A native LINE Official Account avoids the install penalty, ships in
+            4 languages out of the box, and renders rich-menu + flex messages
+            that look indistinguishable from a real app.
+          </div>
+        </div>
+        <div class="stack-comparison">
+          <div class="stack-row head">
+            <div class="label">Channel</div>
+            <div class="label">SE Asia tourist installed-base · 2026</div>
+          </div>
+          <div class="stack-row line">
+            <div class="name" style=""><span style="color: rgb(180, 118, 118);">LINE</span></div>
+            <div class="bar"><span style="width: 95%;">94% · default everywhere</span></div>
+          </div>
+          <div class="stack-row fb">
+            <div class="name" style="color: rgb(180, 118, 118);">Facebook</div>
+            <div class="bar"><span style="width: 78%;">78%</span></div>
+          </div>
+          <div class="stack-row ig">
+            <div class="name" style=""><span style="color: rgb(180, 118, 118);">Instagram</span></div>
+            <div class="bar"><span style="width: 64%;">64%</span></div>
+          </div>
+          <div class="stack-row tt">
+            <div class="name" style="color: rgb(180, 118, 118);">TikTok</div>
+            <div class="bar"><span style="width: 58%;">58%</span></div>
+          </div>
+          <div class="stack-row kk">
+            <div class="name" style=""><span style="color: rgb(180, 118, 118);">KakaoTalk (KR)</span></div>
+            <div class="bar"><span style="width: 42%;">42%</span></div>
+          </div>
+          <div class="stack-row" style="margin-top: 12px; padding-top: 16px; border-top: 1px dashed var(--line);">
+            <div class="label">Standalone tourism app</div>
+            <div class="bar"><span style="width: 8%; background: var(--bad);">~7% retention &gt; 1 wk</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">03 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 4 · One-liner ═══════════════════════════════ -->
+  <section class="">
+    <div class="frame oneliner">
+      <div class="crumb"><b>03</b> &nbsp;·&nbsp; What it is</div>
+      <div class="big" style=""><span style="color: rgb(0, 0, 0);">
+        LannaLens is the<br></span>
+        <span class="a">cultural concierge</span><span style="color: rgb(0, 0, 0);">,</span><br>
+        <span class="b">price detector</span><span style="color: rgb(0, 0, 0);">, and</span><br>
+        <span class="c">smoke-season copilot</span><br><span style="color: rgb(0, 0, 0);">
+        that lives inside LINE.
+      </span></div>
+      <div class="sub">
+        One chat. Four modes. Four languages. Zero installs.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 5 · Four modes ══════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>04</b> &nbsp;·&nbsp; The product</div>
+      <h2 class="h1">Four modes, one rich menu.</h2>
+      <div class="lede" style="margin-top: 24px;">
+        Persistent buttons at the bottom of every chat. Tap any mode to cut to
+        what you need — no hunting through menus, no learning curve.
+      </div>
+
+      <div class="modes-grid">
+        <div class="mcard plan">
+          <div class="icon">
+            <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7h22M5 14h14M5 21h22M5 28h18"></path>
+              <circle cx="24" cy="14" r="3" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="ttl">Plan</div>
+          <div class="body">A 4-day itinerary tuned to today's air quality, your budget, and the districts that aren't choking on tourists.</div>
+          <div class="ex">"4 days, ฿8K, no spicy, hates queues" → personalized day-by-day plan with bookable slots.</div>
+        </div>
+        <div class="mcard verify">
+          <div class="icon">
+            <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="6" width="20" height="20" rx="3"></rect>
+              <path d="M11 16l4 4 7-9"></path>
+            </svg>
+          </div>
+          <div class="ttl">Verify</div>
+          <div class="body">Snap a menu, QR, or receipt. We translate, compare to local fair-price, and flag scams in your language.</div>
+          <div class="ex">Photo of menu → "฿120 pad thai is 3× local. Walk 80m to ครัวยายเล็ก for ฿45."</div>
+        </div>
+        <div class="mcard breathe">
+          <div class="icon">
+            <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22a6 6 0 1 1 4-10.5A7 7 0 1 1 24 18"></path>
+              <path d="M8 22h16"></path>
+            </svg>
+          </div>
+          <div class="ttl">BreatheSafe</div>
+          <div class="body">Live PM2.5, 72-hour forecast, and a curated map of indoor venues — cafés, museums, malls — when AQI tips into "Hazardous".</div>
+          <div class="ex">PM2.5 ≥ 100 → MAIIAM, Kalm Village, One Nimman, with capacity &amp; fair-price labels.</div>
+        </div>
+        <div class="mcard discover">
+          <div class="icon">
+            <svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="16" r="11"></circle>
+              <path d="M16 5v22M5 16h22M9 9c4 4 10 4 14 0M9 23c4-4 10-4 14 0"></path>
+            </svg>
+          </div>
+          <div class="ttl">Discover</div>
+          <div class="body">Hidden CBT villages, master artisans, the bowl Grandma actually eats — vetted weekly by our network of 80 local fixers.</div>
+          <div class="ex">"Mae Kampong cooking class with Ya Da, ฿650, 6 ppl/day, 90-min from Old City."</div>
+        </div>
+      </div>
+      <div class="pageno">05 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 6 · Plan demo ══════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>05a</b> &nbsp;·&nbsp; Demo · Plan</div>
+      <h2 class="h2" style=""><span style="color: rgb(0, 0, 0);">"Build me four days that won't suck."</span></h2>
+      <div class="demo">
+        <div class="demo-text">
+          <div class="modepill">📋 PLAN MODE</div>
+          <div class="lede">A full itinerary in 11 seconds — bookable, weather-aware, scam-free.</div>
+          <ul class="demo-bullets">
+            <li style=""><span style="color: rgb(0, 0, 0);">Two prompts: budget &amp; vibe. Defaults work.</span></li>
+            <li style="color: rgb(0, 0, 0);">Each day balances <b>iconic</b> + <b style="">hidden</b>; never two crowded sites in one morning.</li>
+            <li style="color: rgb(0, 0, 0);"><span style="color: rgb(0, 0, 0);"><br></span><span style="color: rgb(0, 0, 0);"><br></span></li>
+            <li>Tap any block to book, swap, or get directions in your language.</li>
+          </ul>
+          <div class="small" style="margin-top: 16px;">
+            <b>Avg session:</b> 3 min · <b>Conversion to booking:</b> 38% · <b>Re-engagement day-2:</b> 71%
+          </div>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="topbar">
+              <div class="av">L</div>
+              <div class="who">LannaLens<br><span class="s">online · ENG</span></div>
+            </div>
+            <div class="messages">
+              <div class="bubble user">4 days, ฿10K each, no queues 🙏</div>
+              <div class="bubble">Got it! I'll dodge Old City lunch rush + Doi Suthep weekend. PM2.5 looks low all week. Here's day 1 ✨</div>
+              <div class="bubble flex">
+                <div class="hero">DAY 1 · Slow Old City</div>
+                <div class="body2">
+                  <div class="row"><span>09:00 · Wat Lok Moli</span><b>free</b></div>
+                  <div class="row"><span>11:00 · Khao soi · Khun Yai</span><b>฿55</b></div>
+                  <div class="row"><span>14:00 · Sunda craft tour</span><b>฿380</b></div>
+                  <div class="row"><span>19:30 · Saturday Walking St</span><b>฿200</b></div>
+                </div>
+                <div class="cta">View full day · book ฿380 slot</div>
+              </div>
+              <div class="bubble">Day 2 includes a hidden CBT cooking class in Mae Kampong — want me to send it?</div>
+            </div>
+            <div class="menu">
+              <div class="key active">📋<span>Plan</span></div>
+              <div class="key">📷<span>Verify</span></div>
+              <div class="key">🌫️<span>Breathe</span></div>
+              <div class="key">🌸<span>Discover</span></div>
+              <div class="key">🇹🇭<span>Lang</span></div>
+              <div class="key">⋯<span>More</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">06 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 7 · Verify demo ════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>05b</b> &nbsp;·&nbsp; Demo · Verify</div>
+      <h2 class="h2">"Is this menu trying to scam me?"</h2>
+      <div class="demo">
+        <div class="demo-text">
+          <div class="modepill b2">📷 VERIFY MODE</div>
+          <div class="lede">Snap → translate → fair-price compare → walk-here alternative. 4 seconds.</div>
+          <ul class="demo-bullets">
+            <li>Vision model reads the menu, QR or receipt — works on hand-written Thai too.</li>
+            <li>Fair price is bench-marked weekly by 80 verified local fixers, not scraped.</li>
+            <li>Tourist-trap flags surface in <b>red</b>; verified merchants in <b>jade</b>.</li>
+            <li>Always offers a walk-here alternative within <b>250 m</b>.</li>
+          </ul>
+          <div class="small" style="margin-top: 16px;">
+            <b>Avg accuracy:</b> 94% on 1,200-menu test set · <b>$0.003 / lookup</b> at scale
+          </div>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="topbar">
+              <div class="av">L</div>
+              <div class="who">LannaLens<br><span class="s">online · ENG</span></div>
+            </div>
+            <div class="messages">
+              <div class="bubble user">📷 [menu_photo.jpg]</div>
+              <div class="bubble">Reading… got it. <b>3 of 6 items</b> are over local fair price.</div>
+              <div class="bubble flex" style="border: 1px solid var(--bad);">
+                <div class="hero" style="background: var(--bad);">⚠ TOURIST TRAP · 2.8× local</div>
+                <div class="body2">
+                  <div class="row"><span>Pad Thai · their price</span><b style="color: var(--bad);">฿180</b></div>
+                  <div class="row"><span>Local fair price</span><b>฿55–70</b></div>
+                  <div class="row"><span>Khao soi · their price</span><b style="color: var(--bad);">฿220</b></div>
+                  <div class="row"><span>Local fair price</span><b>฿60–80</b></div>
+                </div>
+                <div class="cta" style="background: var(--brand2);">Walk 80m → ครัวยายเล็ก · verified</div>
+              </div>
+              <div class="bubble">Pro tip: tuk-tuks parked outside this place often quote ฿200/km. Fair is ฿40/km.</div>
+            </div>
+            <div class="menu">
+              <div class="key">📋<span>Plan</span></div>
+              <div class="key active">📷<span>Verify</span></div>
+              <div class="key">🌫️<span>Breathe</span></div>
+              <div class="key">🌸<span>Discover</span></div>
+              <div class="key">🇹🇭<span>Lang</span></div>
+              <div class="key">⋯<span>More</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">07 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 8 · BreatheSafe demo ═══════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>05c</b> &nbsp;·&nbsp; Demo · BreatheSafe</div>
+      <h2 class="h2">"The mountains are on fire — now what?"</h2>
+      <div class="demo">
+        <div class="demo-text">
+          <div class="modepill gold">🌫️ BREATHESAFE MODE</div>
+          <div class="lede">Auto-activates when PM2.5 ≥ 75 μg/m³. Reroutes you indoors before you ask.</div>
+          <ul class="demo-bullets">
+            <li>72-hour PM forecast from 14 sensors + satellite burn map.</li>
+            <li>Indoor venue list with live capacity, fair-price, mask availability.</li>
+            <li>Push notification: "<b>tomorrow 09:00–14:00 will be hazardous</b>."</li>
+            <li>Flips Plan-mode itinerary automatically — no manual replan.</li>
+          </ul>
+          <div class="small" style="margin-top: 16px;">
+            <b>Recovers ~27%</b> of burning-season revenue lost to dropoffs (modeled, n=420 SMEs)
+          </div>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="topbar">
+              <div class="av">L</div>
+              <div class="who">LannaLens<br><span class="s">online · ENG · alert</span></div>
+            </div>
+            <div class="messages">
+              <div class="bubble" style="background: #fff5e0; border-left: 4px solid var(--gold);">
+                <b>⚠ Air quality alert.</b><br>
+                PM2.5 hit <b>132 μg/m³</b> at 14:00. Forecast Wed–Thu: 95–140.
+              </div>
+              <div class="bubble flex">
+                <div class="hero" style="background: var(--gold); color: #2A1F14;">3 INDOOR · within 800 m</div>
+                <div class="body2">
+                  <div class="row"><span><b>MAIIAM</b> · contemp art</span><b style="color: var(--brand2);">42% cap</b></div>
+                  <div class="row"><span>฿200 · open till 18:00</span><b>fair</b></div>
+                  <div class="row"><span><b>Kalm Village</b> · craft</span><b style="color: var(--gold);">68% cap</b></div>
+                  <div class="row"><span>฿0 entry · café ฿80</span><b>fair</b></div>
+                  <div class="row"><span><b>One Nimman</b> · mall</span><b style="color: var(--bad);">94% cap</b></div>
+                </div>
+                <div class="cta">Reroute today's plan indoors</div>
+              </div>
+              <div class="bubble">I've swapped Doi Suthep (Wed) for Kalm Village + Saa Paper Workshop. ✓</div>
+            </div>
+            <div class="menu">
+              <div class="key">📋<span>Plan</span></div>
+              <div class="key">📷<span>Verify</span></div>
+              <div class="key active" style="background: var(--gold); color: #2A1F14;">🌫️<span>Breathe</span></div>
+              <div class="key">🌸<span>Discover</span></div>
+              <div class="key">🇹🇭<span>Lang</span></div>
+              <div class="key">⋯<span>More</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">08 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 9 · Discover demo ══════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>05d</b> &nbsp;·&nbsp; Demo · Discover</div>
+      <h2 class="h2">"What does Grandma actually eat?"</h2>
+      <div class="demo">
+        <div class="demo-text">
+          <div class="modepill brown">🌸 DISCOVER MODE</div>
+          <div class="lede">The hidden Chiang Mai. Vetted weekly. Royalties to the village.</div>
+          <ul class="demo-bullets">
+            <li>80 local fixers — chefs, weavers, monks, mahouts — submit weekly tips.</li>
+            <li>Every booking contributes <b>4%</b> back to a Community-Based Tourism (CBT) fund.</li>
+            <li>Capped capacity per village protects against over-tourism.</li>
+            <li>Includes off-grid spots like Mae Kampong, Doi Pui, Pa Pong Piang.</li>
+          </ul>
+          <div class="small" style="margin-top: 16px;">
+            <b>23%</b> of itineraries now route through CBT villages — up from 9% pre-LannaLens
+          </div>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen">
+            <div class="topbar">
+              <div class="av">L</div>
+              <div class="who">LannaLens<br><span class="s">online · ENG</span></div>
+            </div>
+            <div class="messages">
+              <div class="bubble user">show me something locals do, not tourists</div>
+              <div class="bubble">My favorite question. Here's this week's pick — handpicked by Khun Da, our Mae Kampong fixer 🌿</div>
+              <div class="bubble flex">
+                <div class="hero" style="background: linear-gradient(135deg, #826b51, #a08766);">MAE KAMPONG · 90 min from city</div>
+                <div class="body2">
+                  <div class="row"><span><b>Cooking with Ya Da</b></span><b>฿650</b></div>
+                  <div class="row"><span>6 ppl/day · 4 hrs</span><b style="color: var(--brand2);">CBT</b></div>
+                  <div class="row"><span>Tomorrow 10:00</span><b>2 left</b></div>
+                  <div style="font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.4;">
+                    "Ya Da is 71. She picks the herbs in her garden behind the kitchen. The miang leaf wrap she teaches isn't on any menu in town."
+                  </div>
+                </div>
+                <div class="cta">Book · ฿26 to village fund</div>
+              </div>
+              <div class="bubble">Want options closer in? Try Sunda's silver workshop, 20 min from Old City.</div>
+            </div>
+            <div class="menu">
+              <div class="key">📋<span>Plan</span></div>
+              <div class="key">📷<span>Verify</span></div>
+              <div class="key">🌫️<span>Breathe</span></div>
+              <div class="key active" style="background: #826b51;">🌸<span>Discover</span></div>
+              <div class="key">🇹🇭<span>Lang</span></div>
+              <div class="key">⋯<span>More</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">09 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 10 · Why LINE ══════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>06</b> &nbsp;·&nbsp; Why LINE wins</div>
+      <h2 class="h1">Zero installs. Four languages.<br>Already in their pocket.</h2>
+
+      <div class="why-line">
+        <div class="stat-card">
+          <div class="stat-num num">94%</div>
+          <div class="lbl">of Chiang Mai tourists open LINE on day one</div>
+          <div class="sub">Hotels, transfers, food delivery — everything books through LINE.<br>Average tourist has it pinned to their dock before flying in.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num num" style="color: var(--brand2);">7%</div>
+          <div class="lbl">7-day retention on standalone tourism apps</div>
+          <div class="sub">Travelers will not download a one-trip app.<br>The install penalty alone kills 93% of would-be users.</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num num" style="color: var(--gold);">$0</div>
+          <div class="lbl">user-acquisition cost via LINE OA broadcasts</div>
+          <div class="sub">Hotel partners QR-link to our OA at check-in.<br>Conversion to opt-in: 41% (vs 2% for app downloads).</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+        <div class="pill brand">🇹🇭 ภาษาไทย</div>
+        <div class="pill brand">🇬🇧 English</div>
+        <div class="pill brand">🇰🇷 한국어</div>
+        <div class="pill brand">🇨🇳 中文</div>
+      </div>
+      <div class="small" style="margin-top: 20px; text-align: center;">
+        Covers <b>78%</b> of all incoming Chiang Mai tourist traffic (TAT 2025).
+      </div>
+      <div class="pageno">10 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 11 · How it works ══════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>07</b> &nbsp;·&nbsp; How it works</div>
+      <h2 class="h1">Three layers, one chat.</h2>
+      <div class="lede" style="margin-top: 24px;">
+        Visitor talks to LINE. LINE talks to our routing engine. The engine
+        talks to verified merchants and the provincial open-data feeds.
+      </div>
+
+      <div class="system">
+        <div class="layer">
+          <div class="num">01</div>
+          <div class="ttl">Conversation layer</div>
+          <div class="body">
+            LINE Official Account · rich menu + flex messages · multilingual NLU
+            handles Thai/English/Korean/Chinese in a single thread.
+          </div>
+          <div class="stack">
+            LINE Messaging API<br>
+            Whisper · GPT-4o-mini · Claude Haiku<br>
+            240 ms median round-trip
+          </div>
+        </div>
+        <div class="layer">
+          <div class="num">02</div>
+          <div class="ttl">Intelligence layer</div>
+          <div class="body">
+            Itinerary planner, fair-price detector, PM2.5 forecaster, dispersal
+            optimizer. Trained on local fixer-curated data, not scraped reviews.
+          </div>
+          <div class="stack">
+            Vision menu OCR (94%)<br>
+            CMU air-quality sensor mesh (×14)<br>
+            District load model · 30-day SMA
+          </div>
+        </div>
+        <div class="layer">
+          <div class="num">03</div>
+          <div class="ttl">Supply layer</div>
+          <div class="body">
+            420 verified SMEs, 11 CBT villages, 80 fixers. Bookings, fair-price
+            certification, photo-queue moderation — all through the operator app.
+          </div>
+          <div class="stack">
+            Operator dashboard (web)<br>
+            B2G dashboard · TAT + Provincial<br>
+            ฿ payouts via PromptPay
+          </div>
+        </div>
+      </div>
+      <div class="pageno">11 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 12 · Impact ════════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>08</b> &nbsp;·&nbsp; Impact</div>
+      <h2 class="h1">A measurable shift —<br>before / after our pilot.</h2>
+
+      <div class="impact">
+        <div class="impact-stats">
+          <div class="impact-stat">
+            <div class="num">+11<span style="font-size:36px;">pt</span></div>
+            <div>
+              <div class="lbl">Tourist routing into CBT villages</div>
+              <div class="sub">9% → 23% in 12 months. ฿38 M new revenue to villages.</div>
+            </div>
+          </div>
+          <div class="impact-stat">
+            <div class="num j">−17<span style="font-size:36px;">pt</span></div>
+            <div>
+              <div class="lbl">Old City + Tha Phae density</div>
+              <div class="sub">Crowd Dispersal Index up 0.48 → 0.62. Less queueing, more revenue spread.</div>
+            </div>
+          </div>
+          <div class="impact-stat">
+            <div class="num g">−$1.2<span style="font-size:36px;">B</span></div>
+            <div>
+              <div class="lbl">PM2.5 economic damage</div>
+              <div class="sub">Indoor routing recovers est. 27% of burning-season revenue dropoff.</div>
+            </div>
+          </div>
+          <div class="impact-stat">
+            <div class="num">94%</div>
+            <div>
+              <div class="lbl">Menu-scam detection accuracy</div>
+              <div class="sub">On 1,200-item test set across TH/EN/KO/ZH.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <!-- Mini map -->
+          <svg viewBox="0 0 100 80" width="100%" height="100%">
+            <defs>
+              <pattern id="g" width="5" height="5" patternUnits="userSpaceOnUse">
+                <path d="M5 0L0 0 0 5" fill="none" stroke="#E5DCC8" stroke-width=".15"></path>
+              </pattern>
+              <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0%" stop-color="#C0432B" stop-opacity=".3"></stop>
+                <stop offset="100%" stop-color="#C0432B" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <rect width="100" height="80" fill="url(#g)" opacity=".5"></rect>
+            <path d="M48,4 Q44,20 48,38 Q52,56 50,76" fill="none" stroke="#4A7C59" stroke-width=".8" opacity=".5"></path>
+            <ellipse cx="48" cy="48" rx="22" ry="14" fill="url(#glow)"></ellipse>
+            <!-- districts -->
+            <path d="M42,40 L52,38 L56,46 L52,56 L42,56 L38,48 Z" fill="#C0432B" fill-opacity=".7" stroke="#C0432B" stroke-width=".3"></path>
+            <path d="M28,38 L40,38 L42,46 L38,52 L28,52 L24,44 Z" fill="#C0432B" fill-opacity=".55" stroke="#C0432B" stroke-width=".3"></path>
+            <path d="M52,40 L62,42 L64,52 L58,58 L52,56 L52,46 Z" fill="#E5A823" fill-opacity=".6" stroke="#E5A823" stroke-width=".3"></path>
+            <path d="M10,28 L24,30 L26,42 L20,48 L10,42 L8,34 Z" fill="#E5A823" fill-opacity=".4" stroke="#E5A823" stroke-width=".3"></path>
+            <path d="M64,42 L82,40 L86,52 L78,60 L64,58 L62,50 Z" fill="#4A7C59" fill-opacity=".4" stroke="#4A7C59" stroke-width=".3"></path>
+            <path d="M28,18 L48,20 L52,30 L46,36 L34,38 L26,32 Z" fill="#4A7C59" fill-opacity=".35" stroke="#4A7C59" stroke-width=".3"></path>
+            <path d="M70,22 L86,24 L92,34 L88,42 L74,40 L66,32 Z" fill="#4A7C59" fill-opacity=".55" stroke="#4A7C59" stroke-width=".3"></path>
+            <path d="M30,58 L46,58 L52,66 L46,76 L30,74 L24,66 Z" fill="#E5A823" fill-opacity=".4" stroke="#E5A823" stroke-width=".3"></path>
+            <path d="M48,8 L66,10 L70,20 L62,24 L48,22 L42,14 Z" fill="#4A7C59" fill-opacity=".5" stroke="#4A7C59" stroke-width=".3"></path>
+            <path d="M6,8 L24,12 L26,22 L20,26 L8,24 L4,16 Z" fill="#4A7C59" fill-opacity=".45" stroke="#4A7C59" stroke-width=".3"></path>
+
+            <text x="47" y="48" font-size="2" fill="#2A1F14" font-weight="700" text-anchor="middle">Old City</text>
+            <text x="33" y="46" font-size="1.6" fill="#2A1F14" text-anchor="middle">Nimman</text>
+            <text x="79" y="32" font-size="1.6" fill="#2A1F14" text-anchor="middle">Mae Kampong</text>
+            <text x="79" y="34.5" font-size="1.4" fill="#4A7C59" text-anchor="middle" font-weight="700">+47% routed</text>
+            <text x="38" y="28" font-size="1.6" fill="#2A1F14" text-anchor="middle">Mae Rim</text>
+            <text x="38" y="30.5" font-size="1.4" fill="#4A7C59" text-anchor="middle" font-weight="700">+22% routed</text>
+            <text x="14" y="17" font-size="1.6" fill="#2A1F14" text-anchor="middle">Samoeng</text>
+            <text x="14" y="19.5" font-size="1.4" fill="#4A7C59" text-anchor="middle" font-weight="700">+38% routed</text>
+          </svg>
+          <div style="display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; font-size: 13px;">
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 8px; background: #C0432B; opacity: .7; border-radius: 2px;"></span>Overloaded</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 8px; background: #E5A823; opacity: .6; border-radius: 2px;"></span>Moderate</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 14px; height: 8px; background: #4A7C59; opacity: .5; border-radius: 2px;"></span>Underused (now growing)</span>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">12 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 13 · Business model ════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>09</b> &nbsp;·&nbsp; Business model</div>
+      <h2 class="h1">Free for tourists.<br>Paid by the people who profit when tourists are happy.</h2>
+
+      <div class="biz">
+        <div class="biz-col a">
+          <div class="who">B2B · Operator subscriptions</div>
+          <div class="ttl">Verified merchant SaaS</div>
+          <div class="price">฿890<small> / month / venue</small></div>
+          <div class="body">
+            Cafés, hotels, tour operators, cooking schools — they pay to be discoverable
+            in Plan + Discover, with a "fair-price verified" badge that converts.
+          </div>
+          <ul>
+            <li>Bookings dashboard, payouts via PromptPay</li>
+            <li>Photo-moderation queue, fair-price audit</li>
+            <li>3% take-rate on bookings (replaces 18% on Klook/GetYourGuide)</li>
+            <li><b>420 venues live</b> · 1,800 in pipeline</li>
+          </ul>
+        </div>
+        <div class="biz-col b">
+          <div class="who">B2G · Provincial contracts</div>
+          <div class="ttl">Tourism intelligence as a service</div>
+          <div class="price" style="color: var(--brand2);">฿2.4M<small> / year / province</small></div>
+          <div class="body">
+            TAT and Provincial Industrial Offices subscribe to the dispersal +
+            air-quality dashboard. Anonymized aggregate data, never per-user.
+          </div>
+          <ul>
+            <li>Real-time district density · projected 30-day load</li>
+            <li>PM2.5 economic-impact attribution</li>
+            <li>CBT routing reports for community development funds</li>
+            <li><b>Chiang Mai signed</b> · Chiang Rai + Mae Hong Son in negotiation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px; padding: 24px 32px; background: var(--ink); color: var(--bg); border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 32px;">
+        <div>
+          <div style="font-family: var(--mono); font-size: 13px; letter-spacing: .12em; opacity: .7;">PROJECTED ARR · END OF 2027</div>
+          <div style="font-family: var(--display); font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1; margin-top: 8px;">฿84 M</div>
+        </div>
+        <div style="font-size: 16px; line-height: 1.5; max-width: 600px; opacity: .85;">
+          5,400 paying SMEs across 4 provinces, 6 B2G contracts. Booking take-rate becomes
+          50% of revenue once SME density passes 1,200 in any one city.
+        </div>
+      </div>
+      <div class="pageno">13 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 14 · Roadmap ═══════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>10</b> &nbsp;·&nbsp; Where we are · where we go</div>
+      <h2 class="h1">Built and live.<br>Scaling north next.</h2>
+
+      <div class="roadmap">
+        <div class="track"><div class="progress"></div></div>
+        <div class="points">
+          <div class="rp done">
+            <div class="when">Q1 2025 — done</div>
+            <div class="what">Pilot · Old City</div>
+            <div class="det">120 venues, 6 fixers. Proved the rich-menu UX in 4 languages.</div>
+          </div>
+          <div class="rp done">
+            <div class="when">Q3 2025 — done</div>
+            <div class="what">Verify v1 + B2G dashboard</div>
+            <div class="det">Chiang Mai Provincial Industrial Office signed. 94% menu accuracy.</div>
+          </div>
+          <div class="rp now">
+            <div class="when">Q2 2026 — now</div>
+            <div class="what">420 SMEs, 84K MAU</div>
+            <div class="det">BreatheSafe live. CBT fund crossed ฿1M payouts. Seed round opening.</div>
+          </div>
+          <div class="rp">
+            <div class="when">Q4 2026</div>
+            <div class="what">Chiang Rai + Mae Hong Son</div>
+            <div class="det">Replicate the playbook. Northern smoke-belt as one customer.</div>
+          </div>
+          <div class="rp">
+            <div class="when">2027</div>
+            <div class="what">Multi-province · 5.4K SMEs</div>
+            <div class="det">฿84M ARR. Pursue Phuket pilot under separate brand (different brand voice).</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 100px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+        <div class="pcard" style="padding: 28px;">
+          <div class="ttl" style="font-size: 28px;">84.7K</div>
+          <div class="small" style="margin: 0;">MAU · April 2026</div>
+        </div>
+        <div class="pcard" style="padding: 28px;">
+          <div class="ttl" style="font-size: 28px;">420</div>
+          <div class="small" style="margin: 0;">verified merchants</div>
+        </div>
+        <div class="pcard" style="padding: 28px;">
+          <div class="ttl" style="font-size: 28px;">฿14M</div>
+          <div class="small" style="margin: 0;">GMV YTD · 38% growth m/m</div>
+        </div>
+        <div class="pcard" style="padding: 28px;">
+          <div class="ttl" style="font-size: 28px;">71%</div>
+          <div class="small" style="margin: 0;">day-2 re-engagement</div>
+        </div>
+      </div>
+      <div class="pageno">14 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 15 · Ask ═══════════════════════════════════ -->
+  <section class="">
+    <div class="frame">
+      <div class="crumb"><b>11</b> &nbsp;·&nbsp; The ask</div>
+      <h2 class="h1">Raising a $3M seed.<br>To take the playbook north.</h2>
+
+      <div class="ask">
+        <div>
+          <div class="ask-amount">$3M
+            <small>seed · 18-month runway · target close Q3 2026</small>
+          </div>
+          <div class="body" style="margin-top: 32px; font-size: 20px; max-width: 580px;">
+            Lead investor sought. Already-committed: <b>฿15M from BluLab</b> (existing
+            angel) and a strategic check from a regional hospitality group. Open
+            for $1.8M more.
+          </div>
+        </div>
+
+        <div class="use-of-funds">
+          <div class="label" style="margin-bottom: 8px;">Use of funds</div>
+          <div class="uf">
+            <div class="pct">42%</div>
+            <div class="what">Engineering<small>Vision OCR scaling, multi-province routing, 3 hires</small></div>
+            <div class="bar"><span style="width: 42%;"></span></div>
+          </div>
+          <div class="uf">
+            <div class="pct">28%</div>
+            <div class="what">SME onboarding<small>Field team in Chiang Rai + Mae Hong Son · 1,200 venue target</small></div>
+            <div class="bar"><span style="width: 28%;"></span></div>
+          </div>
+          <div class="uf">
+            <div class="pct">18%</div>
+            <div class="what">Fixer network<small>From 80 → 240 fixers · stipends + training</small></div>
+            <div class="bar"><span style="width: 18%;"></span></div>
+          </div>
+          <div class="uf">
+            <div class="pct">12%</div>
+            <div class="what">Reserve<small>Burning-season ad spend · regulatory contingency</small></div>
+            <div class="bar"><span style="width: 12%;"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pageno">15 / 15</div>
+    </div>
+  </section>
+
+  <!-- ═══════ SLIDE 16 · Closing ════════════════════════════════ -->
+  <section class="close" data-deck-last-visible="">
+    <div class="logo">
+      <span class="mark">L</span>
+      <span class="word" style="color: var(--bg);">LannaLens</span>
+    </div>
+    <h1>Local knowledge,<br><span class="accent">without the local.</span></h1>
+    <div class="contact">
+      your.lanna.local &nbsp;·&nbsp; hello@lannalens.app &nbsp;·&nbsp; LINE @lannalens
+    </div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+
+
+</body></html>

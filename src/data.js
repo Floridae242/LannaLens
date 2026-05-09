@@ -1,0 +1,258 @@
+// LannaLens — content + i18n + mock data
+// All strings keyed by language: en, th, ko, zh
+
+window.LL = (function () {
+  const PLACES = [
+    {
+      id: 'mae-kampong',
+      name: { en: 'Mae Kampong Village', th: 'บ้านแม่กำปอง', ko: '매깜퐁 마을', zh: '湄甘蓬村' },
+      cat: 'cbt', tier: 'hidden',
+      tags: ['Mountain', 'Homestay', 'Hill tribe coffee', 'Quiet'],
+      time: '1h drive · NE of city',
+      bullet: { en: 'Hilltop CBT village. Skip Sunday Market crowds — homestays, waterfall, slow mornings with Akha coffee.',
+                th: 'หมู่บ้านท่องเที่ยวชุมชนบนภูเขา · กาแฟอาข่า น้ำตก โฮมสเตย์เงียบสงบ',
+                ko: '산속 마을 · 일요시장 인파를 피하고 아카 커피와 폭포가 있는 홈스테이로',
+                zh: '山顶社区旅游村 · 跳过周日市场人潮，享阿卡咖啡与瀑布' },
+      lat: 18.86, lng: 99.36, indoor: false, safePm: false,
+      photoTag: 'misty pine valley · stilted houses',
+    },
+    {
+      id: 'wat-pha-lat',
+      name: { en: 'Wat Pha Lat (Monk\u2019s Trail)', th: 'วัดผาลาด · เส้นทางพระ', ko: '왓 파 랏 (스님의 길)', zh: '帕拉寺 · 僧侣小径' },
+      cat: 'temple', tier: 'gem',
+      tags: ['Forest temple', 'Easy hike', 'Sunset view'],
+      time: 'Morning · 45 min hike from Huay Kaew',
+      bullet: { en: 'Forest temple hidden mid-trail to Doi Suthep. 7am golden hour, monks chanting, almost no tourists.',
+                th: 'วัดในป่ากลางเส้นทางขึ้นดอยสุเทพ · 7 โมงเช้าแสงทอง พระสวดมนต์',
+                ko: '도이수텝 가는 길 숲속 사찰 · 아침 7시 황금빛, 거의 비어있음',
+                zh: '通往素帖山途中的森林寺庙 · 清晨7点金光，僧侣诵经' },
+      lat: 18.81, lng: 98.92, indoor: false, safePm: false,
+      photoTag: 'mossy laterite stupa · jungle canopy',
+    },
+    {
+      id: 'khao-soi-khun-yai',
+      name: { en: 'Khao Soi Khun Yai', th: 'ข้าวซอยคุณยาย', ko: '카오 소이 쿤 야이', zh: '昆耶咖喱面' },
+      cat: 'food', tier: 'gem',
+      tags: ['Khao Soi', '฿60', '11am–2pm only'],
+      time: 'Lunch · sells out by 1:30pm',
+      bullet: { en: 'The grandmother bowl. Crispy chicken egg noodles in coconut curry. Pickle, lime, shallot on the side. ฿60.',
+                th: 'ข้าวซอยไก่กรอบสูตรคุณยาย · ราคา 60 บาท · ขายหมดบ่ายโมงครึ่ง',
+                ko: '할머니의 카오 소이 · 바삭한 치킨 코코넛 카레 국수, 60바트',
+                zh: '祖母的咖喱面 · 椰浆鸡汁面配脆鸡，60泰铢' },
+      lat: 18.80, lng: 98.97, indoor: true, safePm: true,
+      photoTag: 'curry noodle bowl · pickled greens · zinc table',
+    },
+    {
+      id: 'maiiam',
+      name: { en: 'MAIIAM Contemporary Art', th: 'พิพิธภัณฑ์ศิลปะร่วมสมัยใหม่เอี่ยม', ko: '마이암 현대미술관', zh: '迈昂当代艺术馆' },
+      cat: 'indoor_safe', tier: 'gem',
+      tags: ['Indoor', 'Air-conditioned', 'PM2.5 safe'],
+      time: 'Open 10am–6pm · closed Tue',
+      bullet: { en: 'Mirror-tiled facade. Northern Thai contemporary art. Filtered air, perfect on hazy days.',
+                th: 'ฟาสาดกระจกโมเสก · ศิลปะร่วมสมัยล้านนา · อากาศกรอง เหมาะวันหมอกควัน',
+                ko: '거울 타일 외관 · 북부 태국 현대미술 · 공기 정화 완비',
+                zh: '镜面马赛克外墙 · 北部当代艺术 · 滤净空气，雾霾日完美' },
+      lat: 18.80, lng: 99.04, indoor: true, safePm: true,
+      photoTag: 'mirror mosaic facade · museum',
+    },
+    {
+      id: 'kalm-village',
+      name: { en: 'Kalm Village', th: 'กาลม์ วิลเลจ', ko: '칼름 빌리지', zh: '卡尔姆村' },
+      cat: 'indoor_safe', tier: 'gem',
+      tags: ['Indoor courtyard', 'Crafts', 'Cafe'],
+      time: 'All-day · best 2–5pm',
+      bullet: { en: 'Lifestyle compound with textile museum, craft workshops, cafe, and air-purified galleries.',
+                th: 'พื้นที่ไลฟ์สไตล์ พิพิธภัณฑ์สิ่งทอ คาเฟ่ แกลเลอรี่ฟอกอากาศ',
+                ko: '직물 박물관·공예 워크숍·카페·공기정화 갤러리',
+                zh: '纺织博物馆 · 工艺工坊 · 咖啡馆 · 净化空气画廊' },
+      lat: 18.78, lng: 98.99, indoor: true, safePm: true,
+      photoTag: 'lanna courtyard · indigo textiles',
+    },
+    {
+      id: 'akha-ama',
+      name: { en: 'Akha Ama Coffee', th: 'อาข่า อ่ามา คอฟฟี่', ko: '아카 아마 커피', zh: '阿卡阿妈咖啡' },
+      cat: 'cafe', tier: 'gem',
+      tags: ['Single-origin', 'Hill tribe', '฿80'],
+      time: 'Morning · 8am open',
+      bullet: { en: 'Akha hill-tribe family farm to cup. Direct trade, women-led. Their natural process is the move.',
+                th: 'ฟาร์มกาแฟชาวเขาอาข่า · การค้าตรง นำโดยผู้หญิง · ลองธรรมชาติ',
+                ko: '아카 부족 가족 농장 직거래 · 여성 주도, 내추럴 추천',
+                zh: '阿卡族家族农场到杯 · 女性主导直贸，推荐日晒处理' },
+      lat: 18.80, lng: 98.98, indoor: true, safePm: true,
+      photoTag: 'pour-over · ceramic cup · bare wood bar',
+    },
+    {
+      id: 'bua-thong',
+      name: { en: 'Bua Thong Sticky Waterfalls', th: 'น้ำตกบัวตอง', ko: '부아통 끈끈이 폭포', zh: '布通粘瀑布' },
+      cat: 'nature', tier: 'gem',
+      tags: ['Climbable falls', '1h north', 'Free'],
+      time: 'Half-day · go before 10am',
+      bullet: { en: 'Limestone waterfalls you actually climb up — the rock is grippy, like walking on velcro.',
+                th: 'น้ำตกหินปูนปีนได้ · พื้นเกาะเท้าเหมือนตีนตุ๊กแก',
+                ko: '직접 올라갈 수 있는 석회암 폭포 · 발에 척척 붙는 신기한 바위',
+                zh: '可徒手攀爬的石灰岩瀑布 · 像粘扣带般抓脚' },
+      lat: 19.18, lng: 98.92, indoor: false, safePm: false,
+      photoTag: 'tiered limestone falls · barefoot climbers',
+    },
+    {
+      id: 'wat-phra-singh',
+      name: { en: 'Wat Phra Singh', th: 'วัดพระสิงห์', ko: '왓 프라 싱', zh: '帕辛寺' },
+      cat: 'temple', tier: 'classic',
+      tags: ['Old City', 'Lion Buddha', 'Free entry'],
+      time: 'Open 6am–8pm',
+      bullet: { en: 'The Old City\u2019s most revered temple. The Phra Singh Buddha image and the Lai Kham viharn.',
+                th: 'วัดสำคัญของเมืองเก่า · พระสิงห์และวิหารลายคำ',
+                ko: '구시가지 최고의 사찰 · 프라 싱 불상과 라이 캄 법당',
+                zh: '古城最受尊崇的寺庙 · 帕辛佛与莱坎佛殿' },
+      lat: 18.79, lng: 98.98, indoor: false, safePm: false,
+      photoTag: 'gilded chedi · monks in saffron',
+    },
+    {
+      id: 'sp-chicken',
+      name: { en: 'SP Chicken', th: 'เอสพี ไก่ย่าง', ko: '에스피 치킨', zh: 'SP烤鸡' },
+      cat: 'food', tier: 'classic',
+      tags: ['Family-friendly', 'Roast chicken', '฿180/half'],
+      time: 'Lunch–dinner',
+      bullet: { en: 'Charcoal-roast chicken with sticky rice and som tam. Kid-friendly, big tables, no spice surprises.',
+                th: 'ไก่ย่างถ่าน ข้าวเหนียว ส้มตำ · เหมาะกับครอบครัว',
+                ko: '숯불 통닭 + 찰밥 + 솜땀 · 가족 친화, 매운맛 조절 가능',
+                zh: '炭烤鸡配糯米和青木瓜沙拉 · 适合家庭，可调辣' },
+      lat: 18.79, lng: 98.98, indoor: false, safePm: false,
+      photoTag: 'charcoal roast chicken · banana leaf',
+    },
+  ];
+
+  // i18n strings
+  const T = {
+    botName: { en: 'LannaLens', th: 'LannaLens', ko: 'LannaLens', zh: 'LannaLens' },
+    botSub: { en: 'Your Lanna local on LINE',
+              th: 'ไกด์ล้านนาในมือคุณ',
+              ko: '란나 현지인 가이드',
+              zh: '您的兰纳本地向导' },
+    typing: { en: 'Thinking…', th: 'กำลังคิด…', ko: '생각 중…', zh: '思考中…' },
+    welcome: {
+      en: 'Sawasdee! I\u2019m LannaLens \u{1F33A} I help you explore Chiang Mai like a local. Tap a button below to start.',
+      th: 'สวัสดีค่ะ ดิฉัน LannaLens \u{1F33A} ผู้ช่วยเที่ยวเชียงใหม่แบบคนท้องถิ่น แตะเมนูด้านล่างเพื่อเริ่ม',
+      ko: '사와디카! 저는 LannaLens \u{1F33A} 치앙마이를 현지인처럼 안내합니다. 아래 메뉴를 눌러 시작하세요.',
+      zh: '萨瓦迪卡！我是 LannaLens \u{1F33A} 帮您像本地人一样玩转清迈。点击下方按钮开始。',
+    },
+    rich: {
+      plan:    { en: 'Plan', th: 'วางแผน', ko: '플랜', zh: '行程' },
+      verify:  { en: 'Verify', th: 'ตรวจราคา', ko: '가격 확인', zh: '验价' },
+      breathe: { en: 'BreatheSafe', th: 'หายใจปลอดภัย', ko: '대기질', zh: '空气' },
+      discover:{ en: 'Discover', th: 'ค้นพบ', ko: '발견', zh: '探索' },
+    },
+    richSub: {
+      plan:    { en: '1-day itinerary', th: 'แผนเที่ยว 1 วัน', ko: '하루 추천', zh: '一日游' },
+      verify:  { en: 'Snap a menu', th: 'ส่งรูปเมนู', ko: '메뉴 촬영', zh: '拍菜单' },
+      breathe: { en: 'PM2.5 + safe spots', th: 'ค่าฝุ่น + ที่ปลอดภัย', ko: 'PM2.5 + 안전 장소', zh: 'PM2.5 + 安全' },
+      discover:{ en: 'Hidden gems', th: 'แหล่งซ่อนเร้น', ko: '숨은 명소', zh: '隐藏好地方' },
+    },
+    quick: {
+      foodie:    { en: 'Foodie day', th: 'วันสายกิน', ko: '맛집 데이', zh: '美食日' },
+      culture:   { en: 'Culture day', th: 'วันวัฒนธรรม', ko: '문화 데이', zh: '文化日' },
+      rainy:     { en: 'Rainy day', th: 'วันฝนตก', ko: '비오는 날', zh: '雨天' },
+      smoky:     { en: 'Burning season', th: 'ช่วงหมอกควัน', ko: '연무철', zh: '烧山季' },
+      more:      { en: 'More like this', th: 'อีกแบบนี้', ko: '비슷한 추천 더', zh: '更多类似' },
+      tomorrow:  { en: 'Plan tomorrow', th: 'แผนพรุ่งนี้', ko: '내일 일정', zh: '明天行程' },
+    },
+    sched: {
+      morning:   { en: 'Morning', th: 'เช้า', ko: '오전', zh: '上午' },
+      afternoon: { en: 'Afternoon', th: 'บ่าย', ko: '오후', zh: '下午' },
+      evening:   { en: 'Evening', th: 'เย็น', ko: '저녁', zh: '傍晚' },
+    },
+    actions: {
+      map:    { en: 'View on map', th: 'ดูแผนที่', ko: '지도 보기', zh: '查看地图' },
+      save:   { en: 'Save', th: 'บันทึก', ko: '저장', zh: '收藏' },
+      swap:   { en: 'Swap', th: 'เปลี่ยน', ko: '교체', zh: '替换' },
+      share:  { en: 'Share location', th: 'แชร์ตำแหน่ง', ko: '위치 공유', zh: '分享位置' },
+      send:   { en: 'Send photo', th: 'ส่งรูป', ko: '사진 보내기', zh: '发送照片' },
+    },
+    verify: {
+      ask: { en: 'Send me a photo of the menu, price tag, or stall — I\u2019ll check if prices are fair for Chiang Mai.',
+             th: 'ส่งรูปเมนู ป้ายราคา หรือร้าน — ดิฉันจะเช็คให้ว่าราคายุติธรรมตามตลาดเชียงใหม่ไหม',
+             ko: '메뉴, 가격표, 노점 사진을 보내주세요. 치앙마이 공정 가격과 비교해드릴게요.',
+             zh: '请发送菜单、价签或摊位照片，我会对比清迈合理价位' },
+      analyzing: { en: 'Analyzing photo…', th: 'กำลังวิเคราะห์รูป…', ko: '사진 분석 중…', zh: '正在分析照片…' },
+      verdict: {
+        fair:  { en: 'Fair price', th: 'ราคายุติธรรม', ko: '적정 가격', zh: '价格合理' },
+        high:  { en: 'High',        th: 'ราคาสูง',       ko: '높음',       zh: '偏高' },
+        trap:  { en: 'Tourist trap', th: 'ราคาแพงเกิน', ko: '바가지',      zh: '宰客' },
+      },
+      fairRange: { en: 'Fair range', th: 'ราคาที่ควรจะเป็น', ko: '공정 범위', zh: '合理区间' },
+    },
+    breathe: {
+      askLoc: { en: 'Share your location and I\u2019ll find clean-air spots nearby.',
+                th: 'แชร์ตำแหน่งให้หน่อย ดิฉันจะหาที่อากาศดีใกล้คุณ',
+                ko: '위치를 공유해주시면 근처 공기 좋은 곳을 찾아드릴게요.',
+                zh: '请分享位置，我会找您附近空气好的地方' },
+      goodHeader: { en: 'Air is clean today', th: 'อากาศดีวันนี้', ko: '오늘 공기 좋음', zh: '今日空气清新' },
+      badHeader:  { en: 'Air is unhealthy today', th: 'อากาศไม่ปลอดภัยวันนี้', ko: '오늘 공기 나쁨', zh: '今日空气不佳' },
+      indoorAlt:  { en: 'Try these indoor alternatives:',
+                    th: 'ลองสถานที่ในร่มเหล่านี้:',
+                    ko: '실내 대체 장소를 추천해요:',
+                    zh: '推荐这些室内替代去处:' },
+      outdoorOk:  { en: 'Great day for outdoor exploration:',
+                    th: 'เป็นวันที่ดีสำหรับเที่ยวกลางแจ้ง:',
+                    ko: '야외 활동 좋은 날입니다:',
+                    zh: '适合户外探索的好日子:' },
+      station:    { en: 'Air4Thai · Yupparaj station', th: 'Air4Thai · สถานียุพราช', ko: 'Air4Thai · 유파랏 측정소', zh: 'Air4Thai · 育帕拉测站' },
+    },
+    discover: {
+      intro: { en: 'Skip the crowds. Three local secrets:',
+               th: 'หนีจากนักท่องเที่ยว · 3 ที่ลับของคนท้องถิ่น:',
+               ko: '인파를 피해 · 현지인 비밀 3곳:',
+               zh: '远离人潮 · 三处本地秘境:' },
+    },
+  };
+
+  // 7-min demo prompts
+  const PROMPTS = {
+    foodie:  { en: 'Plan a foodie day with my parents', th: 'วางแผนวันสายกินกับพ่อแม่', ko: '부모님과 맛집 데이 추천', zh: '帮我规划和父母的美食日' },
+    culture: { en: 'A 1-day cultural temple route', th: 'เส้นทางวัด 1 วัน', ko: '하루 사원 문화 코스', zh: '一日寺庙文化路线' },
+    rainy:   { en: 'Rainy day plan, indoor only', th: 'แผนวันฝนตก ในร่มเท่านั้น', ko: '비 오는 날, 실내 전용', zh: '雨天室内行程' },
+    smoky:   { en: 'Burning season — keep us indoors', th: 'ช่วงหมอกควัน · หาที่ในร่ม', ko: '연무철 · 실내 위주', zh: '烧山季 · 室内为主' },
+  };
+
+  // Plan-mode itineraries (which place IDs go where, per scenario)
+  const ITIN = {
+    foodie:  { morning: ['akha-ama', 'wat-phra-singh'], afternoon: ['khao-soi-khun-yai', 'kalm-village'], evening: ['sp-chicken'] },
+    culture: { morning: ['wat-pha-lat', 'wat-phra-singh'], afternoon: ['maiiam'], evening: ['akha-ama'] },
+    rainy:   { morning: ['akha-ama'], afternoon: ['maiiam', 'kalm-village'], evening: ['khao-soi-khun-yai'] },
+    smoky:   { morning: ['akha-ama'], afternoon: ['maiiam', 'kalm-village'], evening: ['khao-soi-khun-yai'] },
+  };
+
+  // Verify mode demo states (mock OCR result on a market menu photo)
+  const VERIFY = {
+    fair: {
+      stall: { en: 'Pad Thai cart · Saturday Walking St', th: 'รถเข็นผัดไทย · ถนนคนเดินวันเสาร์', ko: '팟타이 노점 · 토요시장', zh: '泰式炒粉摊 · 周六夜市' },
+      items: [
+        { name: { en: 'Pad Thai (chicken)', th: 'ผัดไทยไก่', ko: '팟타이 (치킨)', zh: '泰式炒粉(鸡)' }, price: 60, range: [40, 80], verdict: 'fair' },
+        { name: { en: 'Mango sticky rice',  th: 'ข้าวเหนียวมะม่วง', ko: '망고 찰밥', zh: '芒果糯米饭' }, price: 70, range: [50, 100], verdict: 'fair' },
+        { name: { en: 'Iced Thai tea',      th: 'ชาไทยเย็น', ko: '아이스 타이티', zh: '冰泰奶' }, price: 30, range: [25, 40], verdict: 'fair' },
+      ],
+      summary: {
+        en: 'All three items priced fairly for a market stall. Enjoy!',
+        th: 'ทั้ง 3 รายการราคายุติธรรมสำหรับรถเข็นตลาด อร่อยนะคะ',
+        ko: '세 항목 모두 시장 노점 기준 적정가입니다. 맛있게!',
+        zh: '三项均为夜市摊合理价位。好胃口！',
+      },
+    },
+    trap: {
+      stall: { en: 'Tourist menu · Tha Phae Gate', th: 'เมนูฝรั่ง · ประตูท่าแพ', ko: '관광객 메뉴 · 타패 게이트', zh: '游客菜单 · 塔佩门' },
+      items: [
+        { name: { en: 'Pad Thai (chicken)', th: 'ผัดไทยไก่', ko: '팟타이 (치킨)', zh: '泰式炒粉(鸡)' }, price: 220, range: [40, 80], verdict: 'trap' },
+        { name: { en: 'Tom Yum Goong',      th: 'ต้มยำกุ้ง', ko: '똠얌꿍', zh: '冬阴功' }, price: 380, range: [120, 200], verdict: 'trap' },
+        { name: { en: 'Singha large',       th: 'สิงห์ใหญ่', ko: '싱하 라지', zh: '胜狮大瓶' }, price: 180, range: [90, 130], verdict: 'high' },
+      ],
+      summary: {
+        en: '2 of 3 items priced 2.5× the local fair range. Walk 2 blocks west — better food, half the price.',
+        th: '2 ใน 3 รายการแพงกว่าราคายุติธรรม 2.5 เท่า · เดินไปทางตะวันตก 2 บล็อก จะเจอที่อร่อยกว่าและถูกกว่า',
+        ko: '3개 중 2개가 공정가 2.5배. 서쪽으로 두 블록 가시면 더 맛있고 저렴해요.',
+        zh: '三项中两项达本地价的 2.5 倍。向西走两个街区会更好吃也更便宜。',
+      },
+    },
+  };
+
+  return { PLACES, T, PROMPTS, ITIN, VERIFY };
+})();
